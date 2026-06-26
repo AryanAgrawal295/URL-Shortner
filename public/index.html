@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkForge | URL Shortener</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="shell">
+        <nav class="nav">
+            <a class="brand" href="/">
+                <span class="brand-mark">LF</span>
+                <span>LinkForge</span>
+            </a>
+            <a class="nav-link" href="#analytics">Analytics</a>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-copy">
+                <p class="eyebrow">Fast, trackable short links</p>
+                <h1>Shorten long URLs into clean, shareable links.</h1>
+                <p class="hero-text">Create compact links, copy them instantly, and check click history with a simple dashboard built on your existing API.</p>
+            </div>
+
+            <section class="panel" aria-label="Create short URL">
+                <form id="shortenForm" class="shorten-form">
+                    <label for="urlInput">Destination URL</label>
+                    <div class="input-row">
+                        <input id="urlInput" name="url" type="url" placeholder="https://example.com/very/long/link" required>
+                        <button type="submit" id="shortenButton">Shorten</button>
+                    </div>
+                </form>
+
+                <div id="result" class="result hidden">
+                    <span class="result-label">Your short link</span>
+                    <div class="result-box">
+                        <a id="shortLink" href="#" target="_blank" rel="noreferrer"></a>
+                        <button type="button" id="copyButton">Copy</button>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <section class="stats-band">
+            <div>
+                <strong>Instant</strong>
+                <span>URL generation</span>
+            </div>
+            <div>
+                <strong>Click</strong>
+                <span>history tracking</span>
+            </div>
+            <div>
+                <strong>MongoDB</strong>
+                <span>backed storage</span>
+            </div>
+        </section>
+
+        <section id="analytics" class="analytics-layout">
+            <div class="section-heading">
+                <p class="eyebrow">Link insights</p>
+                <h2>Check analytics for any short ID.</h2>
+            </div>
+
+            <section class="panel analytics-panel" aria-label="URL analytics">
+                <form id="analyticsForm" class="analytics-form">
+                    <label for="analyticsInput">Short ID</label>
+                    <div class="input-row">
+                        <input id="analyticsInput" name="shortId" type="text" placeholder="Paste short id here" required>
+                        <button type="submit" id="analyticsButton">Check</button>
+                    </div>
+                </form>
+
+                <div class="analytics-summary">
+                    <span>Total clicks</span>
+                    <strong id="clickCount">0</strong>
+                </div>
+
+                <div id="historyList" class="history-list">
+                    <p class="empty-state">No analytics loaded yet.</p>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js"></script>
+</body>
+</html>
